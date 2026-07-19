@@ -1,0 +1,23 @@
+name: AI News to LINE
+
+on:
+  # 毎朝7:00 JST に実行。GitHub Actions の cron は UTC 基準のため 22:00 UTC(前日) を指定。
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  send-news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install
+
+      - run: node scripts/send-ai-news.js
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
